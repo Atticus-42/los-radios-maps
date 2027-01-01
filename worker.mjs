@@ -38,10 +38,10 @@ var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__ge
   mod
 ));
 
-// .claude/worktrees/tower-ridge/app/src/lib/rf/itm/constants.ts
+// src/lib/rf/itm/constants.ts
 var MAX, MIN, DIM, fdim, toInt, PI, SQRT2, a_0__meter, a_9000__meter, THIRD, MODE__P2P, SINGLE_MESSAGE_MODE, ACCIDENTAL_MODE, MOBILE_MODE, POLARIZATION__HORIZONTAL, POLARIZATION__VERTICAL, CLIMATE__EQUATORIAL, CLIMATE__CONTINENTAL_SUBTROPICAL, CLIMATE__MARITIME_SUBTROPICAL, CLIMATE__DESERT, CLIMATE__CONTINENTAL_TEMPERATE, CLIMATE__MARITIME_TEMPERATE_OVER_LAND, CLIMATE__MARITIME_TEMPERATE_OVER_SEA, MODE__NOT_SET, MODE__LINE_OF_SIGHT, MODE__DIFFRACTION, MODE__TROPOSCATTER, SUCCESS, NO_WARNINGS, SUCCESS_WITH_WARNINGS, ERROR__TX_TERMINAL_HEIGHT, ERROR__RX_TERMINAL_HEIGHT, ERROR__INVALID_RADIO_CLIMATE, ERROR__INVALID_TIME, ERROR__INVALID_LOCATION, ERROR__INVALID_SITUATION, ERROR__REFRACTIVITY, ERROR__FREQUENCY, ERROR__POLARIZATION, ERROR__EPSILON, ERROR__SIGMA, ERROR__GROUND_IMPEDANCE, ERROR__MDVAR, ERROR__EFFECTIVE_EARTH, ERROR__SURFACE_REFRACTIVITY_SMALL, ERROR__SURFACE_REFRACTIVITY_LARGE, WARN__TX_TERMINAL_HEIGHT, WARN__RX_TERMINAL_HEIGHT, WARN__FREQUENCY, WARN__PATH_DISTANCE_TOO_BIG_1, WARN__PATH_DISTANCE_TOO_BIG_2, WARN__PATH_DISTANCE_TOO_SMALL_1, WARN__PATH_DISTANCE_TOO_SMALL_2, WARN__TX_HORIZON_ANGLE, WARN__RX_HORIZON_ANGLE, WARN__TX_HORIZON_DISTANCE_1, WARN__RX_HORIZON_DISTANCE_1, WARN__TX_HORIZON_DISTANCE_2, WARN__RX_HORIZON_DISTANCE_2, WARN__EXTREME_VARIABILITIES, WARN__SURFACE_REFRACTIVITY, ITM_RANGE_WARNINGS;
 var init_constants = __esm({
-  ".claude/worktrees/tower-ridge/app/src/lib/rf/itm/constants.ts"() {
+  "src/lib/rf/itm/constants.ts"() {
     MAX = (x, y) => x > y ? x : y;
     MIN = (x, y) => x < y ? x : y;
     DIM = (x, y) => x > y ? x - y : 0;
@@ -110,7 +110,7 @@ var init_constants = __esm({
   }
 });
 
-// .claude/worktrees/tower-ridge/app/src/lib/rf/itm/validateInputs.ts
+// src/lib/rf/itm/validateInputs.ts
 function validateInputs(h_tx__meter, h_rx__meter, climate, time, location, situation, N_0, f__mhz, pol, epsilon, sigma, mdvar, warnings) {
   if (h_tx__meter < 1 || h_tx__meter > 1e3)
     warnings.value |= WARN__TX_TERMINAL_HEIGHT;
@@ -145,15 +145,15 @@ function validateInputs(h_tx__meter, h_rx__meter, climate, time, location, situa
   return SUCCESS;
 }
 var init_validateInputs = __esm({
-  ".claude/worktrees/tower-ridge/app/src/lib/rf/itm/validateInputs.ts"() {
+  "src/lib/rf/itm/validateInputs.ts"() {
     init_constants();
   }
 });
 
-// .claude/worktrees/tower-ridge/app/src/lib/rf/itm/complex.ts
+// src/lib/rf/itm/complex.ts
 var cx, cadd, csub, cscale, cdiv, cabs, csqrt;
 var init_complex = __esm({
-  ".claude/worktrees/tower-ridge/app/src/lib/rf/itm/complex.ts"() {
+  "src/lib/rf/itm/complex.ts"() {
     cx = (re, im = 0) => ({ re, im });
     cadd = (a, b) => ({ re: a.re + b.re, im: a.im + b.im });
     csub = (a, b) => ({ re: a.re - b.re, im: a.im - b.im });
@@ -183,7 +183,7 @@ var init_complex = __esm({
   }
 });
 
-// .claude/worktrees/tower-ridge/app/src/lib/rf/itm/initializePointToPoint.ts
+// src/lib/rf/itm/initializePointToPoint.ts
 function initializePointToPoint(f__mhz, h_sys__meter, N_0, pol, epsilon, sigma) {
   const gamma_a = 157e-9;
   let N_s;
@@ -199,13 +199,13 @@ function initializePointToPoint(f__mhz, h_sys__meter, N_0, pol, epsilon, sigma) 
   return { Z_g, gamma_e, N_s };
 }
 var init_initializePointToPoint = __esm({
-  ".claude/worktrees/tower-ridge/app/src/lib/rf/itm/initializePointToPoint.ts"() {
+  "src/lib/rf/itm/initializePointToPoint.ts"() {
     init_constants();
     init_complex();
   }
 });
 
-// .claude/worktrees/tower-ridge/app/src/lib/rf/itm/findHorizons.ts
+// src/lib/rf/itm/findHorizons.ts
 function findHorizons(pfl, a_e__meter, h__meter, theta_hzn, d_hzn__meter) {
   const np = toInt(pfl[0]);
   const xi = pfl[1];
@@ -235,12 +235,12 @@ function findHorizons(pfl, a_e__meter, h__meter, theta_hzn, d_hzn__meter) {
   }
 }
 var init_findHorizons = __esm({
-  ".claude/worktrees/tower-ridge/app/src/lib/rf/itm/findHorizons.ts"() {
+  "src/lib/rf/itm/findHorizons.ts"() {
     init_constants();
   }
 });
 
-// .claude/worktrees/tower-ridge/app/src/lib/rf/itm/linearLeastSquaresFit.ts
+// src/lib/rf/itm/linearLeastSquaresFit.ts
 function linearLeastSquaresFit(pfl, d_start, d_end) {
   const np = toInt(pfl[0]);
   let i_start = toInt(fdim(d_start / pfl[1], 0));
@@ -267,12 +267,12 @@ function linearLeastSquaresFit(pfl, d_start, d_end) {
   return { fit_y1, fit_y2 };
 }
 var init_linearLeastSquaresFit = __esm({
-  ".claude/worktrees/tower-ridge/app/src/lib/rf/itm/linearLeastSquaresFit.ts"() {
+  "src/lib/rf/itm/linearLeastSquaresFit.ts"() {
     init_constants();
   }
 });
 
-// .claude/worktrees/tower-ridge/app/src/lib/rf/itm/computeDeltaH.ts
+// src/lib/rf/itm/computeDeltaH.ts
 function computeDeltaH(pfl, d_start__meter, d_end__meter) {
   const s = new Float64Array(247);
   const np = toInt(pfl[0]);
@@ -315,13 +315,13 @@ function computeDeltaH(pfl, d_start__meter, d_end__meter) {
   return delta_h__meter;
 }
 var init_computeDeltaH = __esm({
-  ".claude/worktrees/tower-ridge/app/src/lib/rf/itm/computeDeltaH.ts"() {
+  "src/lib/rf/itm/computeDeltaH.ts"() {
     init_constants();
     init_linearLeastSquaresFit();
   }
 });
 
-// .claude/worktrees/tower-ridge/app/src/lib/rf/itm/quickPfl.ts
+// src/lib/rf/itm/quickPfl.ts
 function quickPfl(pfl, gamma_e, h__meter, theta_hzn, d_hzn__meter, h_e__meter) {
   let fit_tx, fit_rx, q;
   let d_start__meter;
@@ -362,7 +362,7 @@ function quickPfl(pfl, gamma_e, h__meter, theta_hzn, d_hzn__meter, h_e__meter) {
   return { delta_h__meter, d__meter };
 }
 var init_quickPfl = __esm({
-  ".claude/worktrees/tower-ridge/app/src/lib/rf/itm/quickPfl.ts"() {
+  "src/lib/rf/itm/quickPfl.ts"() {
     init_constants();
     init_findHorizons();
     init_computeDeltaH();
@@ -370,7 +370,7 @@ var init_quickPfl = __esm({
   }
 });
 
-// .claude/worktrees/tower-ridge/app/src/lib/rf/itm/fresnelIntegral.ts
+// src/lib/rf/itm/fresnelIntegral.ts
 function fresnelIntegral(v2) {
   if (v2 < 5.76)
     return 6.02 + 9.11 * Math.sqrt(v2) - 1.27 * v2;
@@ -378,11 +378,11 @@ function fresnelIntegral(v2) {
     return 12.953 + 10 * Math.log10(v2);
 }
 var init_fresnelIntegral = __esm({
-  ".claude/worktrees/tower-ridge/app/src/lib/rf/itm/fresnelIntegral.ts"() {
+  "src/lib/rf/itm/fresnelIntegral.ts"() {
   }
 });
 
-// .claude/worktrees/tower-ridge/app/src/lib/rf/itm/knifeEdgeDiffraction.ts
+// src/lib/rf/itm/knifeEdgeDiffraction.ts
 function knifeEdgeDiffraction(d__meter, f__mhz, a_e__meter, theta_los, d_hzn__meter) {
   const d_ML__meter = d_hzn__meter[0] + d_hzn__meter[1];
   const theta_nlos = d__meter / a_e__meter - theta_los;
@@ -393,12 +393,12 @@ function knifeEdgeDiffraction(d__meter, f__mhz, a_e__meter, theta_los, d_hzn__me
   return A_k__db;
 }
 var init_knifeEdgeDiffraction = __esm({
-  ".claude/worktrees/tower-ridge/app/src/lib/rf/itm/knifeEdgeDiffraction.ts"() {
+  "src/lib/rf/itm/knifeEdgeDiffraction.ts"() {
     init_fresnelIntegral();
   }
 });
 
-// .claude/worktrees/tower-ridge/app/src/lib/rf/itm/smoothEarthDiffraction.ts
+// src/lib/rf/itm/smoothEarthDiffraction.ts
 function smoothEarthDiffraction(d__meter, f__mhz, a_e__meter, theta_los, d_hzn__meter, h_e__meter, Z_g) {
   const a__meter = [0, 0, 0];
   const d__km = [0, 0, 0];
@@ -449,31 +449,31 @@ function heightFunction(x__km, K) {
   return result;
 }
 var init_smoothEarthDiffraction = __esm({
-  ".claude/worktrees/tower-ridge/app/src/lib/rf/itm/smoothEarthDiffraction.ts"() {
+  "src/lib/rf/itm/smoothEarthDiffraction.ts"() {
     init_constants();
     init_complex();
   }
 });
 
-// .claude/worktrees/tower-ridge/app/src/lib/rf/itm/terrainRoughness.ts
+// src/lib/rf/itm/terrainRoughness.ts
 function terrainRoughness(d__meter, delta_h__meter) {
   return delta_h__meter * (1 - 0.8 * Math.exp(-d__meter / 5e4));
 }
 var init_terrainRoughness = __esm({
-  ".claude/worktrees/tower-ridge/app/src/lib/rf/itm/terrainRoughness.ts"() {
+  "src/lib/rf/itm/terrainRoughness.ts"() {
   }
 });
 
-// .claude/worktrees/tower-ridge/app/src/lib/rf/itm/sigmaHFunction.ts
+// src/lib/rf/itm/sigmaHFunction.ts
 function sigmaHFunction(delta_h__meter) {
   return 0.78 * delta_h__meter * Math.exp(-0.5 * Math.pow(delta_h__meter, 0.25));
 }
 var init_sigmaHFunction = __esm({
-  ".claude/worktrees/tower-ridge/app/src/lib/rf/itm/sigmaHFunction.ts"() {
+  "src/lib/rf/itm/sigmaHFunction.ts"() {
   }
 });
 
-// .claude/worktrees/tower-ridge/app/src/lib/rf/itm/diffractionLoss.ts
+// src/lib/rf/itm/diffractionLoss.ts
 function diffractionLoss(d__meter, d_hzn__meter, h_e__meter, Z_g, a_e__meter, delta_h__meter, h__meter, mode, theta_los, d_sML__meter, f__mhz) {
   const A_k__db = knifeEdgeDiffraction(d__meter, f__mhz, a_e__meter, theta_los, d_hzn__meter);
   const A_se__db = smoothEarthDiffraction(d__meter, f__mhz, a_e__meter, theta_los, d_hzn__meter, h_e__meter, Z_g);
@@ -493,7 +493,7 @@ function diffractionLoss(d__meter, d_hzn__meter, h_e__meter, Z_g, a_e__meter, de
   return A_d__db;
 }
 var init_diffractionLoss = __esm({
-  ".claude/worktrees/tower-ridge/app/src/lib/rf/itm/diffractionLoss.ts"() {
+  "src/lib/rf/itm/diffractionLoss.ts"() {
     init_constants();
     init_knifeEdgeDiffraction();
     init_smoothEarthDiffraction();
@@ -502,7 +502,7 @@ var init_diffractionLoss = __esm({
   }
 });
 
-// .claude/worktrees/tower-ridge/app/src/lib/rf/itm/lineOfSightLoss.ts
+// src/lib/rf/itm/lineOfSightLoss.ts
 function lineOfSightLoss(d__meter, h_e__meter, Z_g, delta_h__meter, M_d, A_d0, d_sML__meter, f__mhz) {
   const delta_h_d__meter = terrainRoughness(d__meter, delta_h__meter);
   const sigma_h_d__meter = sigmaHFunction(delta_h_d__meter);
@@ -526,7 +526,7 @@ function lineOfSightLoss(d__meter, h_e__meter, Z_g, delta_h__meter, M_d, A_d0, d
   return A_los__db;
 }
 var init_lineOfSightLoss = __esm({
-  ".claude/worktrees/tower-ridge/app/src/lib/rf/itm/lineOfSightLoss.ts"() {
+  "src/lib/rf/itm/lineOfSightLoss.ts"() {
     init_constants();
     init_complex();
     init_terrainRoughness();
@@ -534,7 +534,7 @@ var init_lineOfSightLoss = __esm({
   }
 });
 
-// .claude/worktrees/tower-ridge/app/src/lib/rf/itm/h0Function.ts
+// src/lib/rf/itm/h0Function.ts
 function h0Curve(j, r) {
   const a = [25, 80, 177, 395, 705];
   const b = [24, 45, 68, 80, 105];
@@ -550,12 +550,12 @@ function h0Function(r, eta_s) {
   return result;
 }
 var init_h0Function = __esm({
-  ".claude/worktrees/tower-ridge/app/src/lib/rf/itm/h0Function.ts"() {
+  "src/lib/rf/itm/h0Function.ts"() {
     init_constants();
   }
 });
 
-// .claude/worktrees/tower-ridge/app/src/lib/rf/itm/troposcatterLoss.ts
+// src/lib/rf/itm/troposcatterLoss.ts
 function fFunction(td) {
   const a = [133.4, 104.6, 71.8];
   const b = [332e-6, 212e-6, 157e-6];
@@ -610,13 +610,13 @@ function troposcatterLoss(d__meter, theta_hzn, d_hzn__meter, h_e__meter, a_e__me
   return fFunction(th * d__meter) + 10 * Math.log10(wn * H__meter * Math.pow(th, 4)) - 0.1 * (N_s - 301) * Math.exp(-th * d__meter / D_0__meter) + H_0;
 }
 var init_troposcatterLoss = __esm({
-  ".claude/worktrees/tower-ridge/app/src/lib/rf/itm/troposcatterLoss.ts"() {
+  "src/lib/rf/itm/troposcatterLoss.ts"() {
     init_constants();
     init_h0Function();
   }
 });
 
-// .claude/worktrees/tower-ridge/app/src/lib/rf/itm/longleyRice.ts
+// src/lib/rf/itm/longleyRice.ts
 function longleyRice(theta_hzn, f__mhz, Z_g, d_hzn__meter, h_e__meter, gamma_e, N_s, delta_h__meter, h__meter, d__meter, mode, warnings) {
   let A_ref__db = 0;
   let propmode = 0;
@@ -729,7 +729,7 @@ function longleyRice(theta_hzn, f__mhz, Z_g, d_hzn__meter, h_e__meter, gamma_e, 
   return { rtn: SUCCESS, A_ref__db, propmode };
 }
 var init_longleyRice = __esm({
-  ".claude/worktrees/tower-ridge/app/src/lib/rf/itm/longleyRice.ts"() {
+  "src/lib/rf/itm/longleyRice.ts"() {
     init_constants();
     init_diffractionLoss();
     init_lineOfSightLoss();
@@ -737,16 +737,16 @@ var init_longleyRice = __esm({
   }
 });
 
-// .claude/worktrees/tower-ridge/app/src/lib/rf/itm/freeSpaceLoss.ts
+// src/lib/rf/itm/freeSpaceLoss.ts
 function freeSpaceLoss(d__meter, f__mhz) {
   return 32.45 + 20 * Math.log10(f__mhz) + 20 * Math.log10(d__meter / 1e3);
 }
 var init_freeSpaceLoss = __esm({
-  ".claude/worktrees/tower-ridge/app/src/lib/rf/itm/freeSpaceLoss.ts"() {
+  "src/lib/rf/itm/freeSpaceLoss.ts"() {
   }
 });
 
-// .claude/worktrees/tower-ridge/app/src/lib/rf/itm/inverseComplementaryCumulativeDistributionFunction.ts
+// src/lib/rf/itm/inverseComplementaryCumulativeDistributionFunction.ts
 function inverseComplementaryCumulativeDistributionFunction(q) {
   const C_0 = 2.515516;
   const C_1 = 0.802853;
@@ -765,11 +765,11 @@ function inverseComplementaryCumulativeDistributionFunction(q) {
   return Q_q;
 }
 var init_inverseComplementaryCumulativeDistributionFunction = __esm({
-  ".claude/worktrees/tower-ridge/app/src/lib/rf/itm/inverseComplementaryCumulativeDistributionFunction.ts"() {
+  "src/lib/rf/itm/inverseComplementaryCumulativeDistributionFunction.ts"() {
   }
 });
 
-// .claude/worktrees/tower-ridge/app/src/lib/rf/itm/variability.ts
+// src/lib/rf/itm/variability.ts
 function curve(c1, c2, x1, x2, x3, d_e__meter) {
   return (c1 + c2 / (1 + Math.pow((d_e__meter - x2) / x3, 2))) * Math.pow(d_e__meter / x1, 2) / (1 + Math.pow(d_e__meter / x1, 2));
 }
@@ -855,7 +855,7 @@ function variability(time, location, situation, h_e__meter, delta_h__meter, f__m
 }
 var all_year, bsm1, bsm2, xsm1, xsm2, xsm3, bsp1, bsp2, xsp1, xsp2, xsp3, C_D, z_D, bfm1, bfm2, bfm3, bfp1, bfp2, bfp3;
 var init_variability = __esm({
-  ".claude/worktrees/tower-ridge/app/src/lib/rf/itm/variability.ts"() {
+  "src/lib/rf/itm/variability.ts"() {
     init_constants();
     init_inverseComplementaryCumulativeDistributionFunction();
     init_terrainRoughness();
@@ -887,7 +887,7 @@ var init_variability = __esm({
   }
 });
 
-// .claude/worktrees/tower-ridge/app/src/lib/rf/itm/itm_p2p.ts
+// src/lib/rf/itm/itm_p2p.ts
 function itmP2pTlsEx(h_tx__meter, h_rx__meter, pfl, climate, N_0, f__mhz, pol, epsilon, sigma, mdvar, time, location, situation) {
   const interValues = {
     theta_hzn: [0, 0],
@@ -943,7 +943,7 @@ function itmP2pTlsEx(h_tx__meter, h_rx__meter, pfl, climate, N_0, f__mhz, pol, e
   return out(SUCCESS);
 }
 var init_itm_p2p = __esm({
-  ".claude/worktrees/tower-ridge/app/src/lib/rf/itm/itm_p2p.ts"() {
+  "src/lib/rf/itm/itm_p2p.ts"() {
     init_constants();
     init_validateInputs();
     init_initializePointToPoint();
@@ -954,13 +954,13 @@ var init_itm_p2p = __esm({
   }
 });
 
-// .claude/worktrees/tower-ridge/app/src/lib/rf/itm/types.ts
+// src/lib/rf/itm/types.ts
 var init_types = __esm({
-  ".claude/worktrees/tower-ridge/app/src/lib/rf/itm/types.ts"() {
+  "src/lib/rf/itm/types.ts"() {
   }
 });
 
-// .claude/worktrees/tower-ridge/app/src/lib/rf/itm/index.ts
+// src/lib/rf/itm/index.ts
 function isItmError(code) {
   return code >= 1e3;
 }
@@ -978,7 +978,7 @@ function itmP2P(i) {
 }
 var ITM_DEFAULTS, ITM_ERROR_BAD_PROFILE;
 var init_itm = __esm({
-  ".claude/worktrees/tower-ridge/app/src/lib/rf/itm/index.ts"() {
+  "src/lib/rf/itm/index.ts"() {
     init_itm_p2p();
     init_types();
     ITM_DEFAULTS = { polarization: 1, climate: 1, nsUnits: 301, epsilon: 15, sigma: 5e-3, mdvar: 12, time: 50, location: 50, situation: 70 };
@@ -986,10 +986,10 @@ var init_itm = __esm({
   }
 });
 
-// .claude/worktrees/tower-ridge/app/src/catalog/radios.json
+// src/catalog/radios.json
 var radios_default;
 var init_radios = __esm({
-  ".claude/worktrees/tower-ridge/app/src/catalog/radios.json"() {
+  "src/catalog/radios.json"() {
     radios_default = [
       { id: "harris-rf-7800v-hh", maker: "L3Harris", model: "Falcon III RF-7800V-HH", class: "tactical", form: "handheld", bands: [{ minMHz: 30, maxMHz: 108 }], powerW: [0.25, 1, 2, 5, 10], sensitivityDbm: -116, modes: ["fm", "harris-quicklook-eccm", "harris-tnw", "fsk-melp", "fsk-cvsd", "sincgars-optional", "arrow-optional"], encryption: ["citadel-128", "citadel-256", "aes256", "cam"], channelKHz: [25, 75], tones: { ctcss: false, dcs: false }, hopping: true, relayCapable: false, antennas: ["whip-vhf-low", "tape-vhf-low", "mast-com201b", "wire-ground-plane", "wire-hanging"], defaultAntenna: "whip-vhf-low", verified: true, source: "https://www.l3harris.com/sites/default/files/2024-02/l3harris-rf-7800v-hh-handheld-vhf-tactical-combat-networking-radio-datasheet-cs-tcom.pdf", confidence: "high", sources: ["https://www.l3harris.com/sites/default/files/2024-02/l3harris-rf-7800v-hh-handheld-vhf-tactical-combat-networking-radio-datasheet-cs-tcom.pdf"], sensitivityBasis: "FM, dBm @ 12 dB SINAD (as stated by datasheet)", notes: 'tones undocumented. relay undocumented. 10 W is "High + Power-out" boost mode (+1/-2 dB); 75 kHz TNW is a software option (SW002). Squelch selectable off/noise/tone/digital; CTCSS/DCS counts not stated. Relay/retransmit not stated in datasheet (TNW is a networking waveform). SINCGARS optional with Pavilion encryption.', antennaConnector: "TNC" },
       { id: "l3harris-rf-7800v-v51x", maker: "L3Harris", model: "Falcon III RF-7800V-V51X", class: "tactical", form: "vehicle", bands: [{ minMHz: 30, maxMHz: 108 }], powerW: [5, 20, 50], sensitivityDbm: -112, modes: ["fm", "harris-quicklook-eccm", "harris-tnw", "fsk-melp", "fsk-cvsd", "sincgars-optional", "arrow-optional"], encryption: ["citadel-128", "citadel-256", "aes256", "cam"], channelKHz: [25, 75], tones: { ctcss: false, dcs: false }, hopping: true, relayCapable: false, antennas: ["whip-vehicle-vhf-low", "mast-com201b", "wire-ground-plane", "wire-hanging", "rf3187-low"], defaultAntenna: "whip-vehicle-vhf-low", verified: true, source: "https://www.l3harris.com/sites/default/files/2024-02/l3harris-rf-7800v-v51x-vhf-networking-vehicular-radio-datasheet-cs-tcom.pdf", confidence: "high", sources: ["https://www.l3harris.com/sites/default/files/2024-02/l3harris-rf-7800v-v51x-vhf-networking-vehicular-radio-datasheet-cs-tcom.pdf"], sensitivityBasis: "FM, dBm @ 12 dB SINAD (datasheet; 4 dB worse than the HH datasheet figure)", notes: "tones undocumented. relay undocumented. Vehicular/base 50 W. 20-32 VDC, max 450 W. Relay not stated. 75 kHz is a software option. Antenna port BNC read from a column-misaligned datasheet table (medium confidence).", antennaConnector: "BNC" },
@@ -1150,10 +1150,10 @@ var init_radios = __esm({
   }
 });
 
-// .claude/worktrees/tower-ridge/app/src/catalog/antennas.json
+// src/catalog/antennas.json
 var antennas_default;
 var init_antennas = __esm({
-  ".claude/worktrees/tower-ridge/app/src/catalog/antennas.json"() {
+  "src/catalog/antennas.json"() {
     antennas_default = [
       { id: "whip-vhf-low", name: "Stock whip (30\u2013108 MHz)", gainDbi: -6, cableLossDb: 0, note: "existing M1 estimate" },
       { id: "tape-vhf-low", name: "Tape antenna (30\u2013108 MHz)", gainDbi: -3, cableLossDb: 0, note: "existing M1 estimate" },
@@ -1195,13 +1195,13 @@ var init_antennas = __esm({
   }
 });
 
-// .claude/worktrees/tower-ridge/app/src/lib/catalog/schema.ts
+// src/lib/catalog/schema.ts
 var init_schema = __esm({
-  ".claude/worktrees/tower-ridge/app/src/lib/catalog/schema.ts"() {
+  "src/lib/catalog/schema.ts"() {
   }
 });
 
-// .claude/worktrees/tower-ridge/tools/los-ai/src/shims/svelte-store.ts
+// ../tools/los-ai/src/shims/svelte-store.ts
 function writable(value, start = noop) {
   let stop = null;
   const subs = /* @__PURE__ */ new Set();
@@ -1237,7 +1237,7 @@ function writable(value, start = noop) {
 }
 var noop, changed, queue;
 var init_svelte_store = __esm({
-  ".claude/worktrees/tower-ridge/tools/los-ai/src/shims/svelte-store.ts"() {
+  "../tools/los-ai/src/shims/svelte-store.ts"() {
     "use strict";
     noop = () => {
     };
@@ -1246,10 +1246,10 @@ var init_svelte_store = __esm({
   }
 });
 
-// .claude/worktrees/tower-ridge/app/src/lib/catalog/catalog.ts
+// src/lib/catalog/catalog.ts
 var BR, BA, ALIAS, catalogRevision;
 var init_catalog = __esm({
-  ".claude/worktrees/tower-ridge/app/src/lib/catalog/catalog.ts"() {
+  "src/lib/catalog/catalog.ts"() {
     init_radios();
     init_antennas();
     init_schema();
@@ -1266,17 +1266,17 @@ var init_catalog = __esm({
   }
 });
 
-// .claude/worktrees/tower-ridge/app/src/lib/rf/linkbudget.ts
+// src/lib/rf/linkbudget.ts
 var weissbergerDb, fsplDb;
 var init_linkbudget = __esm({
-  ".claude/worktrees/tower-ridge/app/src/lib/rf/linkbudget.ts"() {
+  "src/lib/rf/linkbudget.ts"() {
     init_catalog();
     weissbergerDb = (fMHz, dM) => dM <= 0 ? 0 : dM < 14 ? 0.45 * (fMHz / 1e3) ** 0.284 * dM : 1.33 * (fMHz / 1e3) ** 0.284 * Math.min(400, dM) ** 0.588;
     fsplDb = (dM, fMHz) => 20 * Math.log10(Math.max(dM, 1) / 1e3) + 20 * Math.log10(fMHz) + 32.44;
   }
 });
 
-// .claude/worktrees/tower-ridge/app/src/lib/rf/clutter.ts
+// src/lib/rf/clutter.ts
 function J(nu) {
   if (nu <= -0.78) return 0;
   return 6.9 + 20 * Math.log10(Math.sqrt((nu - 0.1) ** 2 + 1) + nu - 0.1);
@@ -1295,14 +1295,14 @@ function p2108UrbanLossDb(freqMHz, heightM) {
 }
 var BUILT_UP_CLASS, CLUTTER_R_M, CLUTTER_WS_M;
 var init_clutter = __esm({
-  ".claude/worktrees/tower-ridge/app/src/lib/rf/clutter.ts"() {
+  "src/lib/rf/clutter.ts"() {
     BUILT_UP_CLASS = 50;
     CLUTTER_R_M = 15;
     CLUTTER_WS_M = 27;
   }
 });
 
-// .claude/worktrees/tower-ridge/app/src/lib/geo/geodesy.ts
+// src/lib/geo/geodesy.ts
 function distanceM(a, b) {
   const dLat = rad(b.lat - a.lat), dLon = rad(b.lon - a.lon);
   const h = Math.sin(dLat / 2) ** 2 + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(dLon / 2) ** 2;
@@ -1325,17 +1325,17 @@ function interpolate(a, b, f) {
 }
 var R, rad, deg;
 var init_geodesy = __esm({
-  ".claude/worktrees/tower-ridge/app/src/lib/geo/geodesy.ts"() {
+  "src/lib/geo/geodesy.ts"() {
     R = 63710088e-1;
     rad = (d) => d * Math.PI / 180;
     deg = (r) => r * 180 / Math.PI;
   }
 });
 
-// .claude/worktrees/tower-ridge/app/src/lib/tier.ts
+// src/lib/tier.ts
 var TIERS, tierStore;
 var init_tier = __esm({
-  ".claude/worktrees/tower-ridge/app/src/lib/tier.ts"() {
+  "src/lib/tier.ts"() {
     init_svelte_store();
     TIERS = {
       low: { radiusM: 1e4, radials: 360, stepM: 90, gridPx: 256, cacheMB: 64 },
@@ -1345,10 +1345,10 @@ var init_tier = __esm({
   }
 });
 
-// .claude/worktrees/tower-ridge/app/src/lib/coverage-settings.ts
+// src/lib/coverage-settings.ts
 var COVERAGE_LIMITS, samplesPerRadial;
 var init_coverage_settings = __esm({
-  ".claude/worktrees/tower-ridge/app/src/lib/coverage-settings.ts"() {
+  "src/lib/coverage-settings.ts"() {
     init_tier();
     COVERAGE_LIMITS = {
       maxRadiusM: 15e4,
@@ -1368,7 +1368,7 @@ var init_coverage_settings = __esm({
   }
 });
 
-// .claude/worktrees/node_modules/fzstd/esm/index.mjs
+// node_modules/fzstd/esm/index.mjs
 function decompress(dat, buf) {
   var bufs = [], nb = +!buf;
   var bt = 0, ol = 0;
@@ -1407,7 +1407,7 @@ function decompress(dat, buf) {
 }
 var ab, u8, u16, i16, i32, slc, fill, cpw, ec, err, rb, b4, rzfh, msb, rfse, rhu, dllt, dmlt, doct, b2bl, llb, llbl, mlb, mlbl, dhu, dhu4, rzb, cct;
 var init_esm = __esm({
-  ".claude/worktrees/node_modules/fzstd/esm/index.mjs"() {
+  "node_modules/fzstd/esm/index.mjs"() {
     ab = ArrayBuffer;
     u8 = Uint8Array;
     u16 = Uint16Array;
@@ -1994,7 +1994,7 @@ var init_esm = __esm({
   }
 });
 
-// .claude/worktrees/tower-ridge/app/src/lib/terrain/tile.ts
+// src/lib/terrain/tile.ts
 function tileKey(lat, lon) {
   const la = Math.floor(lat), lo = Math.floor(lon);
   const ns = la >= 0 ? "N" : "S", ew = lo >= 0 ? "E" : "W";
@@ -2064,7 +2064,7 @@ function sampleWindow(w, lat, lon) {
 }
 var NODATA, isLittleEndian, post;
 var init_tile = __esm({
-  ".claude/worktrees/tower-ridge/app/src/lib/terrain/tile.ts"() {
+  "src/lib/terrain/tile.ts"() {
     init_esm();
     NODATA = -32768;
     isLittleEndian = new Uint8Array(new Uint16Array([1]).buffer)[0] === 1;
@@ -2072,7 +2072,7 @@ var init_tile = __esm({
   }
 });
 
-// .claude/worktrees/tower-ridge/app/src/lib/terrain/reader.ts
+// src/lib/terrain/reader.ts
 function profilePoints(a, b, stepM, split = 1) {
   const totalM = distanceM(a, b);
   const n = (Math.max(2, Math.ceil(totalM / stepM) + 1) - 1) * split + 1;
@@ -2082,7 +2082,7 @@ function profilePoints(a, b, stepM, split = 1) {
 }
 var TerrainReader;
 var init_reader = __esm({
-  ".claude/worktrees/tower-ridge/app/src/lib/terrain/reader.ts"() {
+  "src/lib/terrain/reader.ts"() {
     init_tile();
     init_geodesy();
     TerrainReader = class {
@@ -2193,7 +2193,7 @@ var init_reader = __esm({
   }
 });
 
-// .claude/worktrees/tower-ridge/app/src/lib/landcover/lcv.ts
+// src/lib/landcover/lcv.ts
 function decodeLcv(compressed) {
   const raw = decompress(compressed);
   if (raw.length < 16 || String.fromCharCode(raw[0], raw[1], raw[2], raw[3]) !== "LCV1") throw new Error("Not an LCV1 tile");
@@ -2211,27 +2211,27 @@ function classAt(t, lat, lon) {
   return k === 0 ? null : k;
 }
 var init_lcv = __esm({
-  ".claude/worktrees/tower-ridge/app/src/lib/landcover/lcv.ts"() {
+  "src/lib/landcover/lcv.ts"() {
     init_esm();
   }
 });
 
-// .claude/worktrees/tower-ridge/app/src/lib/engine-errors.ts
+// src/lib/engine-errors.ts
 var init_engine_errors = __esm({
-  ".claude/worktrees/tower-ridge/app/src/lib/engine-errors.ts"() {
+  "src/lib/engine-errors.ts"() {
   }
 });
 
-// .claude/worktrees/tower-ridge/app/src/lib/copy/ground.ts
+// src/lib/copy/ground.ts
 var init_ground = __esm({
-  ".claude/worktrees/tower-ridge/app/src/lib/copy/ground.ts"() {
+  "src/lib/copy/ground.ts"() {
   }
 });
 
-// .claude/worktrees/tower-ridge/app/src/lib/forest.ts
+// src/lib/forest.ts
 var FOREST_CLASS;
 var init_forest = __esm({
-  ".claude/worktrees/tower-ridge/app/src/lib/forest.ts"() {
+  "src/lib/forest.ts"() {
     init_clutter();
     init_engine_errors();
     init_ground();
@@ -2240,7 +2240,7 @@ var init_forest = __esm({
   }
 });
 
-// .claude/worktrees/tower-ridge/app/src/lib/coverage-area.ts
+// src/lib/coverage-area.ts
 function analysisAreaProblem(area) {
   const a = area;
   if (!a || typeof a !== "object" || !EDGES.every((k) => typeof a[k] === "number" && Number.isFinite(a[k]))) return "the analysis area needs finite west, south, east and north edges";
@@ -2268,7 +2268,7 @@ function analysisRadiusM(site, area) {
 }
 var M_PER_DEG, EDGES;
 var init_coverage_area = __esm({
-  ".claude/worktrees/tower-ridge/app/src/lib/coverage-area.ts"() {
+  "src/lib/coverage-area.ts"() {
     init_geodesy();
     init_coverage_settings();
     M_PER_DEG = 63710088e-1 * Math.PI / 180;
@@ -2276,7 +2276,7 @@ var init_coverage_area = __esm({
   }
 });
 
-// .claude/worktrees/tower-ridge/app/src/lib/terrain/drop.ts
+// src/lib/terrain/drop.ts
 function decodeDrop(compressed) {
   const raw = decompress(compressed);
   if (raw.length < 16 || String.fromCharCode(...raw.subarray(0, 4)) !== "DRP1") throw new Error("Invalid DRP1 header");
@@ -2317,7 +2317,7 @@ function sampleDropWindow(w, lat, lon) {
 }
 var DropReader;
 var init_drop = __esm({
-  ".claude/worktrees/tower-ridge/app/src/lib/terrain/drop.ts"() {
+  "src/lib/terrain/drop.ts"() {
     init_esm();
     init_tile();
     DropReader = class {
@@ -2383,21 +2383,21 @@ var init_drop = __esm({
   }
 });
 
-// .claude/worktrees/tower-ridge/app/src/lib/rf/fresnel.ts
+// src/lib/rf/fresnel.ts
 var init_fresnel = __esm({
-  ".claude/worktrees/tower-ridge/app/src/lib/rf/fresnel.ts"() {
+  "src/lib/rf/fresnel.ts"() {
   }
 });
 
-// .claude/worktrees/tower-ridge/app/src/lib/rf/verdict.ts
+// src/lib/rf/verdict.ts
 var init_verdict = __esm({
-  ".claude/worktrees/tower-ridge/app/src/lib/rf/verdict.ts"() {
+  "src/lib/rf/verdict.ts"() {
   }
 });
 
-// .claude/worktrees/tower-ridge/app/src/lib/rf/budget.ts
+// src/lib/rf/budget.ts
 var init_budget = __esm({
-  ".claude/worktrees/tower-ridge/app/src/lib/rf/budget.ts"() {
+  "src/lib/rf/budget.ts"() {
     init_itm();
     init_fresnel();
     init_verdict();
@@ -2407,7 +2407,7 @@ var init_budget = __esm({
   }
 });
 
-// .claude/worktrees/tower-ridge/app/src/lib/rf/ground.ts
+// src/lib/rf/ground.ts
 function endDrops(a, b, profile2, samples) {
   const n = profile2.elevM.length, drops = [];
   const add = (e, own, adjacent, s) => {
@@ -2422,30 +2422,30 @@ function endDrops(a, b, profile2, samples) {
   return drops;
 }
 var init_ground2 = __esm({
-  ".claude/worktrees/tower-ridge/app/src/lib/rf/ground.ts"() {
+  "src/lib/rf/ground.ts"() {
     init_forest();
     init_budget();
     init_verdict();
   }
 });
 
-// .claude/worktrees/tower-ridge/app/src/lib/catalog/crypto.ts
+// src/lib/catalog/crypto.ts
 var init_crypto = __esm({
-  ".claude/worktrees/tower-ridge/app/src/lib/catalog/crypto.ts"() {
+  "src/lib/catalog/crypto.ts"() {
   }
 });
 
-// .claude/worktrees/tower-ridge/app/src/lib/catalog/label.ts
+// src/lib/catalog/label.ts
 var init_label = __esm({
-  ".claude/worktrees/tower-ridge/app/src/lib/catalog/label.ts"() {
+  "src/lib/catalog/label.ts"() {
     init_catalog();
   }
 });
 
-// .claude/worktrees/tower-ridge/app/src/lib/rf/interop.ts
+// src/lib/rf/interop.ts
 var ANALOG, FIXED_FREQ;
 var init_interop = __esm({
-  ".claude/worktrees/tower-ridge/app/src/lib/rf/interop.ts"() {
+  "src/lib/rf/interop.ts"() {
     init_catalog();
     init_crypto();
     init_label();
@@ -2465,15 +2465,15 @@ var init_not_included = __esm({
   }
 });
 
-// .claude/worktrees/tower-ridge/app/src/lib/rf/sweep-progress.ts
+// src/lib/rf/sweep-progress.ts
 var SWEEP_TELL_MS;
 var init_sweep_progress = __esm({
-  ".claude/worktrees/tower-ridge/app/src/lib/rf/sweep-progress.ts"() {
+  "src/lib/rf/sweep-progress.ts"() {
     SWEEP_TELL_MS = 200;
   }
 });
 
-// .claude/worktrees/tower-ridge/app/src/lib/rf/coverage.ts
+// src/lib/rf/coverage.ts
 function sweepBox(site, radiusM) {
   const dLat = radiusM / M_PER_DEG, dLon = radiusM / (M_PER_DEG * Math.cos(site.lat * Math.PI / 180));
   const pad = 1.01;
@@ -2740,7 +2740,7 @@ function sweepPacer(signal, split = 1, onYield) {
 }
 var YIELD_EVALS, JAM_REACH_M, GROUND_STEP_M, MAX_POSTS_PER_RADIAL, TERRAIN_INTERVALS_MAX, LANDCOVER_TILE_BYTES_MAX, groundEndM;
 var init_coverage = __esm({
-  ".claude/worktrees/tower-ridge/app/src/lib/rf/coverage.ts"() {
+  "src/lib/rf/coverage.ts"() {
     init_reader();
     init_tile();
     init_itm();
@@ -2768,7 +2768,7 @@ var init_coverage = __esm({
   }
 });
 
-// .claude/worktrees/tower-ridge/app/src/lib/rf/f1336.ts
+// src/lib/rf/f1336.ts
 function sectorTheta3(g0, phi3) {
   return 31e3 * 10 ** (-0.1 * g0) / phi3;
 }
@@ -2798,7 +2798,7 @@ function unknownAzimuthGainDb(g0, phi3, tiltDeg, elevDeg) {
 }
 var M2292_K, UNKNOWN_AZIMUTH_OFF_DEG, log10, MAX_THETA3_DEG;
 var init_f1336 = __esm({
-  ".claude/worktrees/tower-ridge/app/src/lib/rf/f1336.ts"() {
+  "src/lib/rf/f1336.ts"() {
     M2292_K = Object.freeze({ ka: 0.7, kp: 0.7, kh: 0.7, kv: 0.3 });
     UNKNOWN_AZIMUTH_OFF_DEG = 60;
     log10 = Math.log10;
@@ -2806,7 +2806,7 @@ var init_f1336 = __esm({
   }
 });
 
-// .claude/worktrees/tower-ridge/app/src/lib/rf/cell-budget.ts
+// src/lib/rf/cell-budget.ts
 function nrScsKHz(band, bandwidthMHz) {
   const n = bandNumber(band);
   if (n !== null && NR_FDD_15KHZ.has(n)) return 15;
@@ -2843,7 +2843,7 @@ function predictRsrp(site, phone, pathLossDb, elevDeg, offAzDeg) {
 }
 var SECTOR_BEAMWIDTH_DEG, LTE_RB, NR_RB_15KHZ, NR_RB_30KHZ, NR_FDD_15KHZ, NR_TDD_30KHZ, bandNumber, USABLE_RSRP_MIN_DBM, USABLE_RXLEV_MIN_DBM, usableSignalMinDbm, directionKnown;
 var init_cell_budget = __esm({
-  ".claude/worktrees/tower-ridge/app/src/lib/rf/cell-budget.ts"() {
+  "src/lib/rf/cell-budget.ts"() {
     init_f1336();
     SECTOR_BEAMWIDTH_DEG = 65;
     LTE_RB = Object.freeze({ 1.4: 6, 3: 15, 5: 25, 10: 50, 15: 75, 20: 100 });
@@ -2889,7 +2889,7 @@ var init_cell_budget = __esm({
   }
 });
 
-// .claude/worktrees/tower-ridge/app/src/lib/cell/profiles.ts
+// src/lib/cell/profiles.ts
 function profileForBand(band) {
   if (band === null || band === void 0) return null;
   const s = String(band).trim();
@@ -2943,7 +2943,7 @@ function editSite(site, edit) {
 }
 var fin, UNCERTAINTY_NOTE, NO_PROFILE_MESSAGE, profile, CELL_PROFILES, GSM_PROFILES, SITE_EDIT_LIMITS;
 var init_profiles = __esm({
-  ".claude/worktrees/tower-ridge/app/src/lib/cell/profiles.ts"() {
+  "src/lib/cell/profiles.ts"() {
     fin = (v) => typeof v === "number" && Number.isFinite(v);
     UNCERTAINTY_NOTE = "Operators do not publish power, height, tilt or direction, real sites differ by 10 dB or more and tower positions can be hundreds of metres off, so this is a planning hint, not a measurement.";
     NO_PROFILE_MESSAGE = "No typical settings for this band.";
@@ -3042,7 +3042,7 @@ var init_profiles = __esm({
   }
 });
 
-// .claude/worktrees/tower-ridge/app/src/lib/rf/cell-coverage.ts
+// src/lib/rf/cell-coverage.ts
 function freeSpaceRadiusM(site, phone, floorDbm) {
   const peak = rePowerDbm(site.powerDbm, site.bandwidthMHz, site.tech, site.band) + site.gainDbi - site.feederDb - phone.bodyLossDb + phone.gainDbi + site.offsetDb;
   const allowedFsplDb = peak + LOS_ALLOWANCE_DB - floorDbm;
@@ -3251,7 +3251,7 @@ async function computeCellCoverage(reader, req, signal, onProgress, landCover, d
 }
 var CELL_MEMORY_MESSAGE, LOS_ALLOWANCE_DB, FOREST_DEPTH_M, EARTH_R, K_FACTOR, STOP_BELOW_EDGE_DB, STOP_RUN_M, CLASS_RANK, radioHorizonM, YIELD_ROWS, MAX_SITES, PHONE_GAIN_MIN_DBI, PHONE_GAIN_MAX_DBI, fin2, between, asCoverage;
 var init_cell_coverage = __esm({
-  ".claude/worktrees/tower-ridge/app/src/lib/rf/cell-coverage.ts"() {
+  "src/lib/rf/cell-coverage.ts"() {
     init_itm();
     init_linkbudget();
     init_clutter();
@@ -3281,7 +3281,7 @@ var init_cell_coverage = __esm({
   }
 });
 
-// .claude/worktrees/tower-ridge/app/src/lib/cell/towers.ts
+// src/lib/cell/towers.ts
 function decodeMasts(bytes) {
   let j;
   try {
@@ -3349,7 +3349,7 @@ function matchServing(t, c, distM) {
 }
 var MAST_ID, MAST_MNC, MAGIC, HEADER_BYTES, RECORD_BYTES, UNIT_NONE, TECH, U32, PROBABLE_MAX_M;
 var init_towers = __esm({
-  ".claude/worktrees/tower-ridge/app/src/lib/cell/towers.ts"() {
+  "src/lib/cell/towers.ts"() {
     init_geodesy();
     MAST_ID = /^[nwr]\d+$/;
     MAST_MNC = { "": "", "01": "02", "02": "02", "03": "03", "05": "03", "66": "66" };
@@ -3363,9 +3363,9 @@ var init_towers = __esm({
   }
 });
 
-// .claude/worktrees/node_modules/mgrs/dist/mgrs.min.js
+// node_modules/mgrs/dist/mgrs.min.js
 var require_mgrs_min = __commonJS({
-  ".claude/worktrees/node_modules/mgrs/dist/mgrs.min.js"(exports, module) {
+  "node_modules/mgrs/dist/mgrs.min.js"(exports, module) {
     !(function(e, t) {
       "object" == typeof exports && "undefined" != typeof module ? t(exports) : "function" == typeof define && define.amd ? define(["exports"], t) : t((e = e || self).mgrs = {});
     })(exports, (function(e) {
@@ -3573,10 +3573,10 @@ var require_mgrs_min = __commonJS({
   }
 });
 
-// .claude/worktrees/tower-ridge/app/src/lib/geo/mgrs.ts
+// src/lib/geo/mgrs.ts
 var import_mgrs, E2, RAD, EP2, M0;
 var init_mgrs = __esm({
-  ".claude/worktrees/tower-ridge/app/src/lib/geo/mgrs.ts"() {
+  "src/lib/geo/mgrs.ts"() {
     import_mgrs = __toESM(require_mgrs_min(), 1);
     E2 = 0.0066943799901413165;
     RAD = Math.PI / 180;
@@ -3585,10 +3585,10 @@ var init_mgrs = __esm({
   }
 });
 
-// .claude/worktrees/tower-ridge/app/src/lib/cell/operators.ts
+// src/lib/cell/operators.ts
 var NAMES, HUES;
 var init_operators = __esm({
-  ".claude/worktrees/tower-ridge/app/src/lib/cell/operators.ts"() {
+  "src/lib/cell/operators.ts"() {
     NAMES = Object.freeze({
       "515-02": "Globe",
       "515-03": "Smart",
@@ -3599,10 +3599,10 @@ var init_operators = __esm({
   }
 });
 
-// .claude/worktrees/tower-ridge/app/src/lib/cell/tower-view.ts
+// src/lib/cell/tower-view.ts
 var TOWER_TEXT;
 var init_tower_view = __esm({
-  ".claude/worktrees/tower-ridge/app/src/lib/cell/tower-view.ts"() {
+  "src/lib/cell/tower-view.ts"() {
     init_mgrs();
     init_towers();
     init_operators();
@@ -3622,7 +3622,7 @@ var init_tower_view = __esm({
   }
 });
 
-// .claude/worktrees/tower-ridge/app/src/lib/cell/tower-model.ts
+// src/lib/cell/tower-model.ts
 function servingCellFor(tower, cells, distM) {
   return cells.find((c) => !c.stale && matchServing(tower, c, distM) === "exact");
 }
@@ -3679,7 +3679,7 @@ function buildSite(tower, o) {
 }
 var TOWER_MODEL_TEXT, BAND_MHZ, BAND_CHOICES, DEFAULT_BAND, towerKey, BAND_OF_TECH;
 var init_tower_model = __esm({
-  ".claude/worktrees/tower-ridge/app/src/lib/cell/tower-model.ts"() {
+  "src/lib/cell/tower-model.ts"() {
     init_towers();
     init_tower_view();
     init_cell_budget();
@@ -3729,38 +3729,38 @@ var init_tower_model = __esm({
   }
 });
 
-// .claude/worktrees/tower-ridge/app/src/lib/rf/direct-mode.ts
+// src/lib/rf/direct-mode.ts
 var init_direct_mode = __esm({
-  ".claude/worktrees/tower-ridge/app/src/lib/rf/direct-mode.ts"() {
+  "src/lib/rf/direct-mode.ts"() {
   }
 });
 
-// .claude/worktrees/tower-ridge/app/src/lib/format-core.ts
+// src/lib/format-core.ts
 var init_format_core = __esm({
-  ".claude/worktrees/tower-ridge/app/src/lib/format-core.ts"() {
+  "src/lib/format-core.ts"() {
   }
 });
 
-// .claude/worktrees/tower-ridge/app/src/lib/format.ts
+// src/lib/format.ts
 var init_format = __esm({
-  ".claude/worktrees/tower-ridge/app/src/lib/format.ts"() {
+  "src/lib/format.ts"() {
     init_label();
     init_direct_mode();
     init_format_core();
   }
 });
 
-// .claude/worktrees/tower-ridge/app/src/lib/copy/cover.ts
+// src/lib/copy/cover.ts
 var BUILDING_LOSS_NOTE;
 var init_cover = __esm({
-  ".claude/worktrees/tower-ridge/app/src/lib/copy/cover.ts"() {
+  "src/lib/copy/cover.ts"() {
     init_format();
     init_coverage_area();
     BUILDING_LOSS_NOTE = "Building loss is included where the map shows towns.";
   }
 });
 
-// .claude/worktrees/tower-ridge/app/src/lib/cell/tower-coverage.ts
+// src/lib/cell/tower-coverage.ts
 function reachCaps(r, sites) {
   const [[, north], , [, south]] = r.bounds;
   const cellM = (north - south) * 111195 / r.gridPx * Math.SQRT2;
@@ -3777,7 +3777,7 @@ function reachBandFor(tower, built) {
 }
 var TOWER_COVERAGE_NOTE, MIN_REACH_M, LOW_BAND;
 var init_tower_coverage = __esm({
-  ".claude/worktrees/tower-ridge/app/src/lib/cell/tower-coverage.ts"() {
+  "src/lib/cell/tower-coverage.ts"() {
     init_svelte_store();
     init_towers();
     init_tower_model();
@@ -3791,7 +3791,7 @@ var init_tower_coverage = __esm({
   }
 });
 
-// .claude/worktrees/tower-ridge/app/src/lib/cell/batch-coverage.ts
+// src/lib/cell/batch-coverage.ts
 async function coverBatch(batch, tierName, run, o) {
   const tier = TIERS[tierName];
   const rows = batch.flatMap((t) => {
@@ -3838,17 +3838,17 @@ async function coverBatch(batch, tierName, run, o) {
   return out;
 }
 var init_batch_coverage = __esm({
-  ".claude/worktrees/tower-ridge/app/src/lib/cell/batch-coverage.ts"() {
+  "src/lib/cell/batch-coverage.ts"() {
     init_tower_model();
     init_tower_coverage();
     init_tier();
   }
 });
 
-// .claude/worktrees/tower-ridge/app/src/lib/landcover/reader.ts
+// src/lib/landcover/reader.ts
 var LandCoverReader;
 var init_reader2 = __esm({
-  ".claude/worktrees/tower-ridge/app/src/lib/landcover/reader.ts"() {
+  "src/lib/landcover/reader.ts"() {
     init_lcv();
     init_tile();
     LandCoverReader = class {
@@ -3911,7 +3911,7 @@ var init_reader2 = __esm({
   }
 });
 
-// .claude/worktrees/tower-ridge/app/src/lib/terrain/forest.ts
+// src/lib/terrain/forest.ts
 function decodeLbe(compressed) {
   const raw = decompress(compressed);
   if (raw.length < 16 || String.fromCharCode(...raw.subarray(0, 4)) !== "LBE1") throw new Error("Invalid LBE1 header");
@@ -3923,7 +3923,7 @@ function decodeLbe(compressed) {
 }
 var ForestReader;
 var init_forest2 = __esm({
-  ".claude/worktrees/tower-ridge/app/src/lib/terrain/forest.ts"() {
+  "src/lib/terrain/forest.ts"() {
     init_esm();
     init_drop();
     ForestReader = class extends DropReader {
@@ -3934,7 +3934,7 @@ var init_forest2 = __esm({
   }
 });
 
-// .claude/worktrees/tower-ridge/app/src/lib/packs/manifest.ts
+// src/lib/packs/manifest.ts
 function parseManifest(j) {
   if (!j || !isValidRegion(j.region)) throw new Error("Manifest has an invalid region id");
   if (!Array.isArray(j.files)) throw new Error("Manifest has no files list");
@@ -3952,7 +3952,7 @@ function parseManifest(j) {
 }
 var REGION_RE, FILE_RE, GROUND_RE, TILE_RE, SHA_RE, isValidRegion, isTileKey;
 var init_manifest = __esm({
-  ".claude/worktrees/tower-ridge/app/src/lib/packs/manifest.ts"() {
+  "src/lib/packs/manifest.ts"() {
     REGION_RE = /^[A-Za-z0-9_-]+$/;
     FILE_RE = /^(terrain\/[NS]\d{2}[EW]\d{3}\.lrt|landcover\/[NS]\d{2}[EW]\d{3}\.lcv|forest\/[NS]\d{2}[EW]\d{3}\.lbe|forest\/ATTRIBUTION\.txt|topo\.pmtiles|cells\/515\.cel|cells\/ATTRIBUTION\.txt|masts\/ph\.json|masts\/ATTRIBUTION\.txt|sites\/ph\.json|sites\/ATTRIBUTION\.txt|hf\/ssn\.json|coverage\/meta\.json|coverage\/(smart|globe|dito)\/(main|reach)\/[NS]\d{2}[EW]\d{3}\.lcc)$/;
     GROUND_RE = /^bare\/([NS]\d{2}[EW]\d{3}\.drp|ATTRIBUTION\.txt)$/;
@@ -3963,7 +3963,7 @@ var init_manifest = __esm({
   }
 });
 
-// .claude/worktrees/tower-ridge/app/src/lib/packs/zstd-store.ts
+// src/lib/packs/zstd-store.ts
 function zstdFrameStore(payload) {
   const MAX2 = 128 * 1024, blocks = Math.max(1, Math.ceil(payload.length / MAX2));
   const out = new Uint8Array(4 + 1 + 8 + blocks * 3 + payload.length);
@@ -3986,23 +3986,23 @@ function zstdFrameStore(payload) {
   return out;
 }
 var init_zstd_store = __esm({
-  ".claude/worktrees/tower-ridge/app/src/lib/packs/zstd-store.ts"() {
+  "src/lib/packs/zstd-store.ts"() {
   }
 });
 
-// .claude/worktrees/tower-ridge/app/src/lib/terrain/sea-tile.ts
+// src/lib/terrain/sea-tile.ts
 function seaTile(key) {
   const lat = (key[0] === "N" ? 1 : -1) * Number(key.slice(1, 3)), lon = (key[3] === "E" ? 1 : -1) * Number(key.slice(4, 7));
   return zstdFrameStore(encodeTilePayload({ latSW: lat, lonSW: lon, size: 2, data: new Int16Array(4) }));
 }
 var init_sea_tile = __esm({
-  ".claude/worktrees/tower-ridge/app/src/lib/terrain/sea-tile.ts"() {
+  "src/lib/terrain/sea-tile.ts"() {
     init_tile();
     init_zstd_store();
   }
 });
 
-// .claude/worktrees/tower-ridge/app/src/lib/cell/operator-sites.ts
+// src/lib/cell/operator-sites.ts
 function decodeSites(bytes) {
   let j;
   try {
@@ -4075,7 +4075,7 @@ function mergeOperatorSites(towers, sites, radiusM = ABSORB_M) {
 }
 var BANDS, NOT_SITES, ABSORB_M, TECH_OF_BAND, TECH_ORDER, CELL_DEG;
 var init_operator_sites = __esm({
-  ".claude/worktrees/tower-ridge/app/src/lib/cell/operator-sites.ts"() {
+  "src/lib/cell/operator-sites.ts"() {
     init_geodesy();
     BANDS = /* @__PURE__ */ new Set(["GSM900", "GSM1800", "B28", "B5", "B3", "B1", "B40", "B41", "B42"]);
     NOT_SITES = "This is not a site file (LRSITE1).";
@@ -4086,7 +4086,7 @@ var init_operator_sites = __esm({
   }
 });
 
-// .claude/worktrees/tower-ridge/app/src/lib/cell/tower-combine.ts
+// src/lib/cell/tower-combine.ts
 function combineTowerFiles(cells, masts, sites = null) {
   if (!cells && !masts && !sites) return { state: "none" };
   let towers = [];
@@ -4118,7 +4118,7 @@ function combineTowerFiles(cells, masts, sites = null) {
 }
 var PACK_ID, MASTS_ID, SITES_ID, PACK_UNREADABLE;
 var init_tower_combine = __esm({
-  ".claude/worktrees/tower-ridge/app/src/lib/cell/tower-combine.ts"() {
+  "src/lib/cell/tower-combine.ts"() {
     init_towers();
     init_operator_sites();
     PACK_ID = "cells-ph";
@@ -4128,7 +4128,7 @@ var init_tower_combine = __esm({
   }
 });
 
-// .claude/worktrees/tower-ridge/tools/los-ai/src/engine.ts
+// ../tools/los-ai/src/engine.ts
 import { readdir, readFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 async function readManifests(dir) {
@@ -4193,7 +4193,7 @@ async function openEngine(dir) {
 }
 var EXT, missing, FileTileSource, isTerrainRegion;
 var init_engine = __esm({
-  ".claude/worktrees/tower-ridge/tools/los-ai/src/engine.ts"() {
+  "../tools/los-ai/src/engine.ts"() {
     "use strict";
     init_reader();
     init_reader2();
@@ -4234,10 +4234,10 @@ var init_engine = __esm({
   }
 });
 
-// .claude/worktrees/tower-ridge/tools/packs/coverage/worker.ts
+// ../tools/packs/coverage/worker.ts
 import { parentPort, workerData } from "node:worker_threads";
 var require_worker = __commonJS({
-  ".claude/worktrees/tower-ridge/tools/packs/coverage/worker.ts"() {
+  "../tools/packs/coverage/worker.ts"() {
     init_cell_coverage();
     init_batch_coverage();
     init_engine();

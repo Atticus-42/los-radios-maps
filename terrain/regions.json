@@ -16,5 +16,35 @@
    126.7,
    10
   ]
+ },
+ "cover-luzon": {
+  "name": "Phone coverage, Luzon (precomputed)",
+  "bbox": [
+   119.5,
+   12.5,
+   124.5,
+   21.2
+  ],
+  "kind": "coverage"
+ },
+ "cover-visayas": {
+  "name": "Phone coverage, Visayas (precomputed)",
+  "bbox": [
+   121.7,
+   9,
+   126.1,
+   12.8
+  ],
+  "kind": "coverage"
+ },
+ "cover-mindanao": {
+  "name": "Phone coverage, Mindanao (precomputed)",
+  "bbox": [
+   119.4,
+   4.5,
+   126.7,
+   10
+  ],
+  "kind": "coverage"
  }
 }
