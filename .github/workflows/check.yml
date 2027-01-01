@@ -1,0 +1,108 @@
+name: Check build
+on:
+  workflow_dispatch:
+    inputs:
+      province: { description: Province, default: Bataan }
+      network: { description: Network, default: smart }
+permissions:
+  contents: read
+env:
+  ARGS: --packs packs --network ${{ inputs.network }} --only ${{ inputs.province }}
+jobs:
+  whole:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: Atticus-42/los-radios-packs
+          ref: 501cfb1cacfb9cbc6af8eeeb162db0dec72eebf8
+          path: packs
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*/pack.json
+            /*/manifest.json
+            /*/no-landcover.json
+            /*/sea-tiles.json
+            /*/terrain/
+            /*/landcover/
+            /*/forest/
+            /test-luzon-ground/
+            /cells-ph/
+            /masts-ph/
+            /sites-ph/
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.19.0
+      - run: node build.mjs $ARGS --out out --work work --workers 4
+      - uses: actions/upload-artifact@v4
+        with: { name: whole, path: out }
+  part:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      matrix: { part: [1, 2, 3, 4] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: Atticus-42/los-radios-packs
+          ref: 501cfb1cacfb9cbc6af8eeeb162db0dec72eebf8
+          path: packs
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*/pack.json
+            /*/manifest.json
+            /*/no-landcover.json
+            /*/sea-tiles.json
+            /*/terrain/
+            /*/landcover/
+            /*/forest/
+            /test-luzon-ground/
+            /cells-ph/
+            /masts-ph/
+            /sites-ph/
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.19.0
+      - name: One batch at a time, each saved on its own
+        run: |
+          seq ${{ matrix.part }} 4 100 | xargs -P 4 -I{} node build.mjs $ARGS --out none --work parts/{} --workers 1 --part {}/100
+          find parts -name '*.bak' -delete
+          rm -rf parts/*/.bundle
+      - uses: actions/upload-artifact@v4
+        with: { name: "part-${{ matrix.part }}", path: parts }
+  compare:
+    needs: [whole, part]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: Atticus-42/los-radios-packs
+          ref: 501cfb1cacfb9cbc6af8eeeb162db0dec72eebf8
+          path: packs
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*/pack.json
+            /*/manifest.json
+            /*/no-landcover.json
+            /*/sea-tiles.json
+            /*/terrain/
+            /*/landcover/
+            /*/forest/
+            /test-luzon-ground/
+            /cells-ph/
+            /masts-ph/
+            /sites-ph/
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.19.0
+      - uses: actions/download-artifact@v4
+        with: { pattern: part-*, path: parts, merge-multiple: true }
+      - uses: actions/download-artifact@v4
+        with: { name: whole, path: whole }
+      - run: |
+          node build.mjs $ARGS --out out --work work --workers 1 --join parts
+          ls whole/coverage/*/* ; diff -r whole out && echo "Identical"
