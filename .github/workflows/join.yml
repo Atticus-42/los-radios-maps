@@ -34,8 +34,9 @@ jobs:
           node-version: 24.19.0
       - uses: actions/download-artifact@v4
         with: { name: islands, path: packs, run-id: "${{ inputs.run }}", github-token: "${{ github.token }}" }
-      - uses: actions/download-artifact@v4
-        with: { pattern: part-*, path: parts, run-id: "${{ inputs.run }}", github-token: "${{ github.token }}" }
+      # The download action lists only the first 100 files of a run, and this run has more.
+      - run: gh run download ${{ inputs.run }} -R ${{ github.repository }} -p 'part-*' -D parts && test $(ls parts | wc -l) -eq 100
+        env: { GH_TOKEN: "${{ github.token }}" }
       - run: node build.mjs --packs packs --out terrain/out --work work --workers 1 --join parts
       - run: |
           node make-manifest.mjs cover-luzon
