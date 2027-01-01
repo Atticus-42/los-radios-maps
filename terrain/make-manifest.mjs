@@ -59,6 +59,7 @@ if (reg.kind === 'coverage') {
     const n = cmeta.sites?.[net];
     // An island group may have no tower of a network standing on it; Luzon never lacks one.
     if (!Number.isInteger(n) || n < 0 || (n === 0 && id === 'cover-luzon')) refuse(`meta.json has no site count for ${net}, so ${net} was not modelled in this build.`);
+    if (id !== 'cover-luzon' && (!Number.isInteger(cmeta.modelled?.[net]) || cmeta.modelled[net] <= 0)) refuse(`meta.json has no modelled count for ${net} above zero, so ${net} was not modelled in this build.`);
   }
   // A site or a low-band pass that could not be modelled reads as "no usable signal", which nobody worked out, so the build is not published.
   const total = NETS.reduce((a, net) => a + cmeta.sites[net], 0);

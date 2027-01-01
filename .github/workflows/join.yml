@@ -1,0 +1,46 @@
+name: Join country map
+on:
+  workflow_dispatch:
+    inputs:
+      run: { description: Run number of the Country map build whose parts are finished, required: true }
+permissions:
+  contents: read
+  actions: read
+jobs:
+  join:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: Atticus-42/los-radios-packs
+          ref: 501cfb1cacfb9cbc6af8eeeb162db0dec72eebf8
+          path: packs
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*/pack.json
+            /*/manifest.json
+            /*/no-landcover.json
+            /*/sea-tiles.json
+            /*/terrain/
+            /*/landcover/
+            /*/forest/
+            /test-luzon-ground/
+            /cells-ph/
+            /masts-ph/
+            /sites-ph/
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.19.0
+      - uses: actions/download-artifact@v4
+        with: { name: islands, path: packs, run-id: "${{ inputs.run }}", github-token: "${{ github.token }}" }
+      - uses: actions/download-artifact@v4
+        with: { pattern: part-*, path: parts, run-id: "${{ inputs.run }}", github-token: "${{ github.token }}" }
+      - run: node build.mjs --packs packs --out terrain/out --work work --workers 1 --join parts
+      - run: |
+          node make-manifest.mjs cover-luzon
+          node make-manifest.mjs cover-visayas
+          node make-manifest.mjs cover-mindanao
+        working-directory: terrain
+      - uses: actions/upload-artifact@v4
+        with: { name: country, path: terrain/out/cover-* }

@@ -2741,6 +2741,7 @@ async function runBuild(o, input, ex, log = () => {
       metaPath,
       island: p.id === "cover-visayas" || p.id === "cover-mindanao",
       sites: { ...meta?.sites ?? {} },
+      modelled: { ...meta?.modelled ?? {} },
       failed: { ...meta?.failed ?? {} }
     };
   });
@@ -2762,6 +2763,7 @@ async function runBuild(o, input, ex, log = () => {
     for (const p of packs) {
       report.written += writeTiles(p.dir, network, r.acc, p.land, o.only ? r.touched : null);
       p.sites[network] = items.reduce((n, w) => n + w.sites.filter((t) => p.land.has(tileKey(t.pos.lat, t.pos.lon))).length, 0);
+      p.modelled[network] = countSites(items) - r.failed.length;
       p.failed[network] = { sites: r.failed.length, reach: r.reachFailed };
     }
   }
@@ -2769,6 +2771,7 @@ async function runBuild(o, input, ex, log = () => {
   if (report.status === "done") for (const p of packs) {
     mkdirSync(dirname(p.metaPath), { recursive: true });
     const built = o.now.toISOString().slice(0, 10);
+    const tileLimits = Object.fromEntries([...p.land].filter((key) => packs.some((q) => q !== p && q.land.has(key) && (p.island || q.island))).map((key) => [key, ISLAND_LIMITS]));
     writeFileSync(p.metaPath, JSON.stringify({
       format: "LCOV1",
       builder: BUILDER_VERSION,
@@ -2778,8 +2781,10 @@ async function runBuild(o, input, ex, log = () => {
       engine: { radials: 360, stepM: 90, gridPx: 256, quickRadials: 180, quickStepM: 180 },
       towerPacks: Object.fromEntries(Object.entries(input.towerPacks).map(([k, v]) => [k, v ? { version: v.version, built: v.version } : null])),
       sites: p.sites,
+      modelled: p.modelled,
       credits: p.island ? ISLAND_CREDITS : input.credits,
       ...p.island ? { limits: ISLAND_LIMITS } : {},
+      ...Object.keys(tileLimits).length ? { tileLimits } : {},
       ...o.only ? { partial: o.only } : {},
       failed: p.failed,
       failedSites: Object.values(p.failed).reduce((n, f) => n + f.sites, 0),
