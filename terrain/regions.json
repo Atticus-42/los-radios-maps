@@ -1,0 +1,20 @@
+{
+ "visayas": {
+  "name": "Visayas",
+  "bbox": [
+   121.7,
+   9,
+   126.1,
+   12.8
+  ]
+ },
+ "mindanao": {
+  "name": "Mindanao",
+  "bbox": [
+   119.4,
+   4.5,
+   126.7,
+   10
+  ]
+ }
+}
